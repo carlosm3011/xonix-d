@@ -49,3 +49,17 @@ The player is a two-state machine (`estado`): `P` on claimed ground and `Q` whil
 ### Known quirk
 
 `Enemy.update` calls `mygrid.get`/`set` with `(ypos, xpos)`, but their signature is `(x, y)`. `Mover`'s constructor and `Player` index `grid[ypos][xpos]` directly. Check this before you change enemy movement or collision code.
+
+## Ways of working (always follow)
+
+These rules come from the repo owner and apply to every request. Milestones, issues and pull requests are managed on GitHub with `gh`.
+
+1. **Plan before doing anything.** Present a plan and get approval before writing code, creating branches, or opening issues and milestones.
+2. **Each large request gets a milestone.** "Large" means anything that needs more than one issue. Work that fits in a single PR is a single issue, but it still gets planned first.
+3. **Milestones are planned too.** Present the breakdown of a milestone into issues for approval, then create the milestone and its issues.
+4. **One temporary branch and one PR per issue.**
+   - The current integration branch is `claude-refactor`. Branch from it and target it in PRs.
+   - Branch names follow `<type>/<issue-number>-<slug>`, for example `fix/12-enemy-coords` or `feat/14-game-over`. Types: `feat`, `fix`, `refactor`, `docs`, `chore`.
+   - The PR references its issue (`Closes #<n>`) and belongs to the milestone.
+   - **Never merge without the owner's explicit approval.** Once approved, Claude merges the PR and deletes the temporary branch, both locally and on the remote.
+5. **Closing a milestone needs approval.** A milestone can close only after all its issues are done, and even then only with the owner's explicit approval.
