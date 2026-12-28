@@ -170,11 +170,11 @@ class Grid {
 
 
         // casos base = fuera de la pantalla
-        if (xi<0 || xi>w) {
+        if (xi<0 || xi>w-1) {
             return;
         }
 
-        if (yi<0 || yi>h) {
+        if (yi<0 || yi>h-1) {
             return;
         }
 
