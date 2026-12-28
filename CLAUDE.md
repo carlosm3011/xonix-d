@@ -62,4 +62,5 @@ These rules come from the repo owner and apply to every request. Milestones, iss
    - Branch names follow `<type>/<issue-number>-<slug>`, for example `fix/12-enemy-coords` or `feat/14-game-over`. Types: `feat`, `fix`, `refactor`, `docs`, `chore`.
    - The PR references its issue (`Closes #<n>`) and belongs to the milestone.
    - **Never merge without the owner's explicit approval.** Once approved, Claude merges the PR and deletes the temporary branch, both locally and on the remote.
+   - After merging, close the issue explicitly with `gh issue close <n>`. `Closes #<n>` only closes an issue automatically when the PR merges into the default branch (`main`), and our PRs merge into `claude-refactor`.
 5. **Closing a milestone needs approval.** A milestone can close only after all its issues are done, and even then only with the owner's explicit approval.
