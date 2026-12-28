@@ -8,8 +8,18 @@ module xonix.params;
 
 import std.random;
 
-const string VERSION="0.4b2";
-const string VERSION_NAME="En la terraza";	
+// Version and codename are generated from the git release tag by the Makefile
+// (views/VERSION and views/CODENAME, see `make version`). Builds without them,
+// e.g. a plain `dub build`, fall back to a development version.
+static if (__traits(compiles, import("VERSION")))
+    const string VERSION = import("VERSION");
+else
+    const string VERSION = "0.0.0-dev";
+
+static if (__traits(compiles, import("CODENAME")))
+    const string VERSION_NAME = import("CODENAME");
+else
+    const string VERSION_NAME = "development";
 
 const int Width   = 960;
 const int Height  = 600;

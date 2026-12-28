@@ -18,3 +18,5 @@ xonix4-test-*
 raylib.dll
 raylib.lib
 libraylib.so*
+dist/
+views/

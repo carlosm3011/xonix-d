@@ -19,6 +19,13 @@ If you don't know what Xonix is, or have never heard about it, here is a short d
 
 The game’s primary challenge comes from the enemies — typically bouncing balls or similar hazards — that roam the unclaimed area. If the player is hit while drawing a line, or before closing a section, they lose a life. Strategy involves carving out small sections quickly and safely, or taking riskier moves to claim larger chunks of territory in one go. As levels progress, enemies multiply and become more aggressive, increasing the difficulty. Xonix was notable for its simple but addictive gameplay, and it spawned many clones and adaptations across various computer platforms in the 1980s and 1990s.
 
+## Download and play
+
+Ready-to-run packages for **macOS (Apple Silicon)** and **Linux (x86_64)** are attached to each [GitHub Release](https://github.com/carlosm3011/xonix-d/releases). Unpack the archive and run `./xonix4` from inside the unpacked folder, because the game loads `img/` from there.
+
+- **macOS:** the binaries aren't signed, so macOS may block them the first time. Clear the quarantine flag once: `xattr -dr com.apple.quarantine xonix4-*/`
+- **Linux:** needs OpenGL and X11 libraries, for example `sudo apt-get install libgl1 libx11-6 libxrandr2 libxinerama1 libxcursor1 libxi6` on Debian/Ubuntu.
+
 ## Building
 
 On macOS and Linux, use the included `Makefile`:
@@ -28,7 +35,7 @@ make deps    # install dub/ldc2 if missing, the D packages and the native raylib
 make run     # build and run the game
 ```
 
-Other targets: `make` (build only), `make clean` (remove build outputs) and `make help`. On Windows, build with `dub build --compiler=ldc2` and put `raylib.dll` next to the executable.
+Other targets: `make` (build only), `make clean` (remove build outputs), `make version`, `make dist` (package into `dist/`) and `make help`. On Windows, build with `dub build --compiler=ldc2` and put `raylib.dll` next to the executable.
 
 ## Target Platforms
 
