@@ -73,6 +73,8 @@ class Enemy : Mover {
         // IMPLEMENTAR CRITERIO DE REBOTE CONTRA PARED
 
         lastStatus = mygrid.get(xpos, ypos);
+        // another enemy was standing here: never re-create its E when we leave
+        if (lastStatus == 'E') lastStatus = 'B';
         mygrid.set(xpos, ypos, codeChar);
 
         super.update();
