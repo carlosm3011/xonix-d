@@ -46,16 +46,16 @@ class Enemy : Mover {
 
     override void update() {
 
-        mygrid.set(ypos,xpos,lastStatus);
+        mygrid.set(xpos, ypos, lastStatus);
 
         xpos = xpos + xvel;
-        if (mygrid.get(ypos,xpos) == 'C') {
+        if (mygrid.get(xpos, ypos) == 'C') {
             xpos = xpos - xvel;
             xvel = -xvel;
         }
         
         ypos = ypos + yvel;
-        if (mygrid.get(ypos,xpos) == 'C') {
+        if (mygrid.get(xpos, ypos) == 'C') {
             ypos = ypos - yvel;
             yvel = -yvel;
         }
@@ -72,8 +72,8 @@ class Enemy : Mover {
 
         // IMPLEMENTAR CRITERIO DE REBOTE CONTRA PARED
 
-        lastStatus = mygrid.get(ypos,xpos);
-        mygrid.set(ypos,xpos,codeChar);
+        lastStatus = mygrid.get(xpos, ypos);
+        mygrid.set(xpos, ypos, codeChar);
 
         super.update();
     }
