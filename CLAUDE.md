@@ -8,14 +8,18 @@ XONIX4: a Xonix-style arcade game written in D on top of raylib (via the `raylib
 
 ## Build & run
 
-DUB project (`dub.json`, package name `xonix4`). Use the LDC compiler (`ldc2`).
+DUB project (`dub.json`, package name `xonix4`), built with LDC (`ldc2`). A `Makefile` wraps it for macOS and Linux:
 
 ```sh
-dub build --compiler=ldc2      # produces ./xonix4
-dub run --compiler=ldc2        # build and run
+make deps    # dub/ldc2 if missing (brew or apt), D packages, native raylib library
+make         # build ./xonix4 (dub build --compiler=ldc2)
+make run     # build and run
+make clean   # build outputs only; keeps the raylib library and .dub/
+make help    # list targets
 ```
 
-- The native raylib library must be present: `dub.json` links `-lraylib` with `-L.` and an rpath of `@executable_path/` (macOS) / `$ORIGIN` (Linux), so the raylib shared library (`libraylib*.dylib`, `.so`, or `raylib.dll`) is expected **in the repo root next to the binary**. These files are gitignored. `raylib-d` provides `dub run raylib-d:install` to fetch them.
+- The native raylib library must be present: `dub.json` links `-lraylib` with `-L.` and an rpath of `@executable_path/` (macOS) / `$ORIGIN` (Linux), so the raylib shared library (`libraylib*.dylib`, `.so`, or `raylib.dll`) is expected **in the repo root next to the binary**. These files are gitignored.
+- `make raylib` runs `dub run raylib-d:install` at the `raylib-d` version pinned in `dub.selections.json`, so the library always matches the binding (5.5). Don't use Homebrew's raylib, which is 6.x: the binding and library versions must match.
 - Run from the repo root: `GameStartScreen` loads `img/xonix-ascii.png` with a relative path.
 - There are no tests or lint configuration.
 
