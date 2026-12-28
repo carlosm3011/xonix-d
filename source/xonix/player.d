@@ -29,6 +29,18 @@ class Player : Mover {
         estado    = 'P';
     }
 
+    // Remember what is under the player's new cell before drawing it there.
+    // Stepping onto an enemy kills the player; enemies only move over blank
+    // cells, so remember B instead of E to avoid re-creating a stale enemy.
+    private void occupyCell() {
+        lastStatus = mygrid.grid[ypos][xpos];
+        if (lastStatus == 'E') {
+            CurrentGameScene = GameScene.DYING;
+            lastStatus = 'B';
+        }
+        mygrid.grid[ypos][xpos] = codeChar;
+    }
+
     override void update() {
         // mygrid.grid[ypos][xpos] = lastStatus;
 
@@ -84,8 +96,7 @@ class Player : Mover {
                 tfillcand = "NONE";
             }
 
-            lastStatus = mygrid.grid[ypos][xpos];
-            mygrid.grid[ypos][xpos] = codeChar;
+            occupyCell();
 
             return;
         }
@@ -146,8 +157,7 @@ class Player : Mover {
             } else {
             }
 
-            lastStatus = mygrid.grid[ypos][xpos];
-            mygrid.grid[ypos][xpos] = codeChar;
+            occupyCell();
             return;
         }
 

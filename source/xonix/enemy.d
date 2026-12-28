@@ -59,16 +59,6 @@ class Enemy : Mover {
             ypos = ypos - yvel;
             yvel = -yvel;
         }
-        // IMPLEMENTA EL CHOQUE CON EL JUGADOR
-        /**
-        if (mygrid.get(xpos, ypos) == 'P' || mygrid.get(xpos, ypos) == 'Q') {
-            // el jugador muere
-            writeln(">>> JUGADOR MUERE EN ", xpos, " ", ypos);
-            Lives = Lives - 1;
-            CurrentGameScene = GameScene.DYING;
-            return;
-        }
-        **/
 
         // IMPLEMENTAR CRITERIO DE REBOTE CONTRA PARED
 
