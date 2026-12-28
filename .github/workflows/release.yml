@@ -1,0 +1,83 @@
+# Builds macOS and Linux packages with `make dist`.
+# - Pull requests: build only; packages are uploaded as workflow artifacts.
+# - Version tags (vX.Y.Z[-pre]): build, then publish a GitHub Release.
+#   Tags with a -suffix (e.g. v0.5.0-beta.1) become pre-releases.
+name: Build and release
+
+on:
+  pull_request:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-22.04]   # macOS arm64, Linux x86_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # actions/checkout can turn annotated tags into lightweight ones; refetch
+      # them so `make` can read the codename from the tag message.
+      - name: Fetch tags
+        run: git fetch --force --tags
+
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ldc-latest
+
+      - name: Install raylib system libraries (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-dev libx11-dev libxrandr-dev \
+            libxinerama-dev libxcursor-dev libxi-dev
+
+      - name: Install D packages and raylib
+        run: make packages raylib
+
+      - name: Build package
+        run: |
+          make version
+          make dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ matrix.os }}
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch tags
+        run: git fetch --force --tags
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          CODENAME="$(git tag -l --format='%(contents:subject)' "$TAG")"
+          TITLE="$TAG"
+          [ -n "$CODENAME" ] && TITLE="$TAG - \"$CODENAME\""
+          PRE=""
+          case "$TAG" in *-*) PRE="--prerelease" ;; esac
+          gh release create "$TAG" dist/*.tar.gz \
+            --verify-tag --title "$TITLE" --generate-notes $PRE

@@ -14,14 +14,23 @@ DUB project (`dub.json`, package name `xonix4`), built with LDC (`ldc2`). A `Mak
 make deps    # dub/ldc2 if missing (brew or apt), D packages, native raylib library
 make         # build ./xonix4 (dub build --compiler=ldc2)
 make run     # build and run
-make clean   # build outputs only; keeps the raylib library and .dub/
+make clean   # build outputs, dist/ and views/; keeps the raylib library and .dub/
+make version # version and codename this checkout builds as
+make dist    # package binary + raylib + img/ + docs into dist/xonix4-<version>-<os>-<arch>.tar.gz
 make help    # list targets
 ```
 
 - The native raylib library must be present: `dub.json` links `-lraylib` with `-L.` and an rpath of `@executable_path/` (macOS) / `$ORIGIN` (Linux), so the raylib shared library (`libraylib*.dylib`, `.so`, or `raylib.dll`) is expected **in the repo root next to the binary**. These files are gitignored.
 - `make raylib` runs `dub run raylib-d:install` at the `raylib-d` version pinned in `dub.selections.json`, so the library always matches the binding (5.5). Don't use Homebrew's raylib, which is 6.x: the binding and library versions must match.
 - Run from the repo root: `GameStartScreen` loads `img/xonix-ascii.png` with a relative path.
-- There are no tests or lint configuration.
+- There are no tests or lint configuration. The `Build and release` workflow (`.github/workflows/release.yml`) builds macOS arm64 and Linux x86_64 packages on every pull request.
+
+## Versions and releases
+
+- **The git tag is the version.** Release tags are SemVer with a `v` prefix (`v0.4.0`, `v0.5.0-beta.1`). The tag's annotation message is the release **codename**. Older tags (`v0.1`, `v0.2`, `0.4b1`, `v0.4b2`) predate this scheme and are ignored.
+- `make build` writes the version (`git describe`, no `v`) and codename to the gitignored `views/VERSION` and `views/CODENAME`. `params.d` reads them with `import(...)` and falls back to `0.0.0-dev` / `development` when they are missing (e.g. a plain `dub build`). Never hard-code a version in the source.
+- Between tags the version looks like `0.4.0-3-gabc1234`, plus `-dirty` with uncommitted changes. With no release tag reachable, it's `0.0.0-dev+g<hash>`.
+- **Releasing:** merge `claude-refactor` into `main` (PR), then on an up-to-date, clean `main`: `make release V=X.Y.Z NAME="Codename"`. This creates the annotated tag and pushes it. CI then builds both packages and publishes the GitHub Release (`vX.Y.Z - "Codename"`, notes generated from PRs; a `-suffix` makes it a pre-release).
 
 ## Architecture
 
@@ -67,4 +76,5 @@ These rules come from the repo owner and apply to every request. Milestones, iss
    - The PR references its issue (`Closes #<n>`) and belongs to the milestone.
    - **Never merge without the owner's explicit approval.** Once approved, Claude merges the PR and deletes the temporary branch, both locally and on the remote.
    - After merging, close the issue explicitly with `gh issue close <n>`. `Closes #<n>` only closes an issue automatically when the PR merges into the default branch (`main`), and our PRs merge into `claude-refactor`.
-5. **Closing a milestone needs approval.** A milestone can close only after all its issues are done, and even then only with the owner's explicit approval.
+5. **Releases need approval.** Never create or push a version tag, or publish a GitHub Release, without the owner's explicit approval of the version number and codename.
+6. **Closing a milestone needs approval.** A milestone can close only after all its issues are done, and even then only with the owner's explicit approval.

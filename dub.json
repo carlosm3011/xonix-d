@@ -21,5 +21,8 @@
 		"raylib"
 	],
 	"license": "BSD-1-Clause",
-	"name": "xonix4"
+	"name": "xonix4",
+	"stringImportPaths": [
+		"views"
+	]
 }
